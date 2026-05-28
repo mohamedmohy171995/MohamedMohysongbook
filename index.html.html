@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Mohy | Songs & Jingles Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --toon-bg: #FFF8E7;
+            --toon-paper: #FFFCF5;
+            --toon-ink: #2C1810;
+            --toon-red: #E85D4F;
+            --toon-blue: #4DA3D9;
+            --toon-yellow: #F4C542;
+            --toon-green: #58C27D;
+            --toon-orange: #E89B3D;
+            --toon-purple: #9B6BC8;
+            --toon-brown: #7A4A2A;
+            --toon-shadow: rgba(44, 24, 16, 0.12);
+            --toon-border: 3px solid var(--toon-ink);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--toon-bg);
+            color: var(--toon-ink);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(232, 93, 79, 0.045) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(77, 163, 217, 0.045) 0%, transparent 50%),
+                radial-gradient(circle at 50% 20%, rgba(244, 197, 66, 0.05) 0%, transparent 50%);
+        }
+
+        /* Comic Book Dots Pattern */
+        .dots-pattern {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle, var(--toon-ink) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Navigation - Cartoon Style */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: var(--toon-yellow);
+            border-bottom: var(--toon-border);
+            z-index: 100;
+            padding: 0.8rem 2rem;
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--toon-red);
+            text-shadow: 2px 2px 0 var(--toon-ink);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--toon-ink);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.4rem 1rem;
+            background: var(--toon-paper);
+            border: 2px solid var(--toon-ink);
+            border-radius: 20px;
+            transition: all 0.2s;
+            box-shadow: 2px 2px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .nav-links a:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+            background: var(--toon-red);
+            color: white;
+        }
+
+        /* Hero Section with Photo */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-photo-frame {
+            width: 280px;
+            height: 280px;
+            border: 5px solid var(--toon-ink);
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: var(--toon-paper);
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+            margin-bottom: 2rem;
+            transition: transform 0.3s;
+        }
+
+        .hero-photo-frame:hover {
+            transform: rotate(3deg) scale(1.02);
+        }
+
+        .hero-photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(60%) contrast(1.05);
+        }
+
+        .hero-photo-frame::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 3px dashed var(--toon-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.6rem 2rem;
+            background: var(--toon-red);
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            border: 3px solid var(--toon-ink);
+            border-radius: 30px;
+            margin-bottom: 1.5rem;
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+            transform: rotate(-2deg);
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            color: var(--toon-ink);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 0 var(--toon-yellow);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--toon-brown);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Comic Stars Decoration */
+        .star-burst {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--toon-yellow);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            border: 2px solid var(--toon-ink);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .star-1 { top: 15%; left: 10%; animation-delay: 0s; }
+        .star-2 { top: 25%; right: 15%; animation-delay: 2s; background: var(--toon-red); }
+        .star-3 { bottom: 20%; left: 20%; animation-delay: 4s; background: var(--toon-blue); }
+        .star-4 { bottom: 30%; right: 10%; animation-delay: 1s; background: var(--toon-green); }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: relative;
+            background: white;
+            border: 3px solid var(--toon-ink);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            max-width: 500px;
+            margin: 2rem auto;
+            box-shadow: 5px 5px 0 rgba(44, 24, 16, 0.92);
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: var(--toon-ink) transparent transparent;
+        }
+
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 17px 17px 0;
+            border-style: solid;
+            border-color: white transparent transparent;
+            z-index: 1;
+        }
+
+        /* Section Headers - Cartoon Style */
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.5rem;
+            color: var(--toon-ink);
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            background: var(--toon-yellow);
+            border: 3px solid var(--toon-ink);
+            border-radius: 15px;
+            box-shadow: 5px 5px 0 rgba(44, 24, 16, 0.92);
+            transform: rotate(-1deg);
+        }
+
+        /* Jingle Cards - Comic Book Style */
+        .jingle-card {
+            background: var(--toon-paper);
+            border: 4px solid var(--toon-ink);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .jingle-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .jingle-card::before {
+            content: '★';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            font-size: 2rem;
+            color: var(--toon-red);
+            background: var(--toon-paper);
+            padding: 0 10px;
+            border: 2px solid var(--toon-ink);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .jingle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 3px dashed var(--toon-ink);
+            padding-bottom: 1rem;
+        }
+
+        .jingle-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--toon-red);
+        }
+
+        .jingle-stats {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .jingle-stat {
+            background: var(--toon-yellow);
+            border: 2px solid var(--toon-ink);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .jingle-story {
+            font-family: 'Amiri', serif;
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--toon-ink);
+            margin-bottom: 1.5rem;
+        }
+
+        .jingle-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--toon-blue);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 3px solid var(--toon-ink);
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+            transition: all 0.2s;
+        }
+
+        .jingle-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 rgba(44, 24, 16, 0.92);
+            background: var(--toon-red);
+        }
+
+        /* About Box */
+        .about-box {
+            background: var(--toon-paper);
+            border: 4px solid var(--toon-ink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+            position: relative;
+        }
+
+        .about-box::before {
+            content: 'ABOUT';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: var(--toon-red);
+            background: var(--toon-yellow);
+            padding: 0.3rem 1rem;
+            border: 2px solid var(--toon-ink);
+            border-radius: 10px;
+            transform: rotate(-5deg);
+        }
+
+        .about-box h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--toon-ink);
+            margin-bottom: 1rem;
+        }
+
+        .about-box p {
+            color: var(--toon-brown);
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .total-views {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .view-stat {
+            text-align: center;
+            background: white;
+            border: 3px solid var(--toon-ink);
+            border-radius: 15px;
+            padding: 1rem 2rem;
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .view-stat .number {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: var(--toon-red);
+        }
+
+        .view-stat .label {
+            font-size: 0.85rem;
+            color: var(--toon-brown);
+            font-weight: 700;
+        }
+
+        /* TOC - Comic Panels */
+        .toc {
+            background: var(--toon-paper);
+            border: 4px solid var(--toon-ink);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .toc h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--toon-ink);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .toc-list {
+            list-style: none;
+            columns: 2;
+            column-gap: 2rem;
+        }
+
+        .toc-list li {
+            padding: 0.6rem 0;
+            border-bottom: 2px dashed var(--toon-ink);
+            break-inside: avoid;
+        }
+
+        .toc-list a {
+            color: var(--toon-ink);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .toc-list a:hover {
+            color: var(--toon-red);
+            transform: translateX(-5px);
+        }
+
+        .toc-genre {
+            color: var(--toon-brown);
+            font-size: 0.8rem;
+        }
+
+        /* Song Sections */
+        .song {
+            margin-bottom: 5rem;
+            page-break-inside: avoid;
+        }
+
+        .song-header {
+            margin-bottom: 2rem;
+            padding: 1rem 1.5rem;
+            background: var(--toon-yellow);
+            border: 3px solid var(--toon-ink);
+            border-radius: 15px;
+            box-shadow: 5px 5px 0 rgba(44, 24, 16, 0.92);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            transform: rotate(-0.5deg);
+        }
+
+        .song-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--toon-ink);
+        }
+
+        .song-meta {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .song-tag {
+            background: white;
+            border: 2px solid var(--toon-ink);
+            padding: 0.3rem 1rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .song-tag.type {
+            background: var(--toon-blue);
+            color: white;
+        }
+
+        .song-tag.genre {
+            background: var(--toon-green);
+            color: white;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+            background: var(--toon-paper);
+            border: 3px solid var(--toon-ink);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            box-shadow: 5px 5px 0 rgba(44, 24, 16, 0.92);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .section:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .section-label {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1rem;
+            color: var(--toon-red);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            display: inline-block;
+            background: var(--toon-yellow);
+            padding: 0.2rem 0.8rem;
+            border: 2px solid var(--toon-ink);
+            border-radius: 10px;
+            box-shadow: 2px 2px 0 rgba(44, 24, 16, 0.92);
+        }
+
+        .section-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: var(--toon-ink);
+            white-space: pre-line;
+        }
+
+        .section-text.fus-ha {
+            font-size: 1.25rem;
+        }
+
+        .section.chorus {
+            background: linear-gradient(135deg, var(--toon-paper) 0%, rgba(232, 93, 79, 0.07) 100%);
+            border-color: var(--toon-red);
+        }
+
+        .section.chorus .section-label {
+            background: var(--toon-red);
+            color: white;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--toon-paper);
+            border: 4px solid var(--toon-ink);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin: 4rem auto;
+            max-width: 900px;
+            text-align: center;
+            box-shadow: 7px 7px 0 rgba(44, 24, 16, 0.92);
+            position: relative;
+        }
+
+        .contact-section::before {
+            content: 'CONTACT';
+            position: absolute;
+            top: -25px;
+            right: 30px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.3rem;
+            color: white;
+            background: var(--toon-red);
+            padding: 0.3rem 1rem;
+            border: 3px solid var(--toon-ink);
+            border-radius: 10px;
+            transform: rotate(5deg);
+        }
+
+        .contact-section h2 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--toon-ink);
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            padding: 1.5rem;
+            background: white;
+            border: 3px solid var(--toon-ink);
+            border-radius: 15px;
+            box-shadow: 4px 4px 0 rgba(44, 24, 16, 0.92);
+            transition: all 0.2s;
+        }
+
+        .contact-item:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0 var(--toon-ink);
+        }
+
+        .contact-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .contact-item .label {
+            color: var(--toon-brown);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .contact-item .value {
+            color: var(--toon-ink);
+            font-size: 1rem;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .contact-item a {
+            color: var(--toon-blue);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--toon-red);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--toon-ink);
+            margin-top: 4rem;
+            color: var(--toon-yellow);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: linear-gradient(45deg, var(--toon-ink) 25%, transparent 25%),
+                        linear-gradient(-45deg, var(--toon-ink) 25%, transparent 25%);
+            background-size: 30px 30px;
+        }
+
+        .footer-name {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            color: var(--toon-yellow);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer p {
+            color: var(--toon-paper);
+            opacity: 0.8;
+        }
+
+        /* Scroll hint */
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: var(--toon-red);
+            font-size: 2rem;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+
+
+        /* V1 polish: keeps the playful identity but makes it portfolio-ready */
+        .nav { box-shadow: 0 8px 24px rgba(36, 26, 20, 0.10); }
+        .nav-logo, .hero h1, .section-header h2, .jingle-title, .song-title, .footer-name {
+            letter-spacing: 0.2px;
+        }
+        .hero-badge { letter-spacing: 1px; }
+        .hero-subtitle {
+            font-size: 1rem;
+            max-width: 720px;
+            color: var(--toon-brown);
+            margin-top: 1.5rem;
+            line-height: 1.9;
+        }
+        .speech-bubble {
+            max-width: 680px;
+            font-family: 'Cairo', sans-serif;
+            font-style: normal;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+        .about-box::before, .contact-section::before {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        .jingle-platform {
+            color: var(--toon-brown);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .jingle-story {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+        .scroll-hint {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            bottom: 1.5rem;
+        }
+
+        @media print {
+            .nav, .scroll-hint, .star-burst { display: none; }
+            .cover { min-height: 50vh; page-break-after: always; }
+            .song { page-break-inside: avoid; }
+            .jingle-card { page-break-inside: avoid; }
+            body { background: white; }
+            .section { box-shadow: none; border: 2px solid black; }
+            .jingle-card { box-shadow: none; border: 2px solid black; }
+        }
+
+        @media (max-width: 768px) {
+            .toc-list { columns: 1; }
+            .song-header { flex-direction: column; align-items: flex-start; }
+            .nav-links { display: none; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .jingle-header { flex-direction: column; }
+            .total-views { gap: 1.5rem; }
+            .hero-photo-frame { width: 220px; height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dots-pattern"></div>
+
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">Mohamed Mohy</div>
+        <ul class="nav-links">
+            <li><a href="#published">Published Work</a></li>
+            <li><a href="#toc">Lyrics</a></li>
+            <li><a href="#songs">Songbook</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="hero">
+    <div class="star-burst star-1"></div>
+    <div class="star-burst star-2"></div>
+    <div class="star-burst star-3"></div>
+    <div class="star-burst star-4"></div>
+
+    <div class="hero-photo-frame">
+        <img src="https://i.ibb.co/Lhg8MQng/Whats-App-Image-2026-05-28-at-4-58-41-AM.jpg" alt="Mohamed Mohy">
+    </div>
+
+    <div class="hero-badge">SONGS & JINGLES</div>
+    <h1>Mohamed Mohy</h1>
+
+    <div class="speech-bubble">
+        I write the kind of lines that feel simple at first, then stay in your head for the rest of the day. Songs, jingles, and feelings made to be heard more than once.
+    </div>
+
+    <p class="hero-subtitle">A songwriting portfolio by Mohamed Mohy, featuring published jingles, original lyrics, and selected emotional writing across romantic, social, and dramatic styles.</p>
+
+    <div class="scroll-hint">↓</div>
+</div>
+
+<div class="container" id="published">
+    <div class="about-box">
+        <h3>Published Jingles</h3>
+        <p>I write jingles that carry a clear thought, a memorable rhythm, and a feeling people can repeat without trying. Some were made for everyday brands. Some were made for causes with a deeper message. Both had one job: to be remembered.</p>
+        <div class="total-views">
+            <div class="view-stat">
+                <div class="number">21.4M+</div>
+                <div class="label">Total Views</div>
+            </div>
+            <div class="view-stat">
+                <div class="number">2</div>
+                <div class="label">Published Jingles</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <h2>Published Work</h2>
+    </div>
+
+    <div class="jingle-card">
+        <div class="jingle-header">
+            <div class="jingle-title">Amira Ghee Jingle</div>
+            <div class="jingle-stats">
+                <span class="jingle-stat">4.4M Views</span>
+                <span class="jingle-stat">YouTube</span>
+            </div>
+        </div>
+        <div class="jingle-platform">Platform: YouTube . Released & Live</div>
+        <div class="jingle-story">
+Amira Ghee needed a jingle that felt close to Egyptian homes, not just another product line. I focused on a warm, familiar feeling: the kind of phrase that can sit naturally beside breakfast, family, and everyday cooking. The result reached 4.4M views on YouTube and gave the brand a line people could remember, not just hear once.</div>
+        <a href="https://www.youtube.com/watch?v=J6UzjeOKTvI" class="jingle-link" target="_blank">Watch on YouTube</a>
+    </div>
+
+    <div class="jingle-card">
+        <div class="jingle-header">
+            <div class="jingle-title">Masajid Foundation Jingle</div>
+            <div class="jingle-stats">
+                <span class="jingle-stat">17M Views</span>
+                <span class="jingle-stat">Facebook</span>
+            </div>
+        </div>
+        <div class="jingle-platform">Platform: Facebook . Released & Live</div>
+        <div class="jingle-story">
+For Masajid Foundation, the writing had to feel sincere before anything else. The jingle carried a spiritual message in words that were clear, emotional, and easy to share. With 17M views on Facebook, it proved that when the message is honest and the rhythm feels right, people pass it on.</div>
+        <a href="https://www.facebook.com/share/v/18hBJi1VBa/" class="jingle-link" target="_blank">Watch on Facebook</a>
+    </div>
+</div>
+
+<div class="container" id="toc">
+    <div class="section-header">
+        <h2>Original Lyrics</h2>
+    </div>
+
+    <div class="toc">
+        <ul class="toc-list">
+            <li><a href="#song-1">ماشي ملك <span class="toc-genre">رومانسي / دراما</span></a></li>
+            <li><a href="#song-2">من بصة <span class="toc-genre">رومانسي</span></a></li>
+            <li><a href="#song-3">ياسيدي <span class="toc-genre">رومانسي / كلاسيك</span></a></li>
+            <li><a href="#song-4">بطل الحكاية <span class="toc-genre">اجتماعي / دراما</span></a></li>
+            <li><a href="#song-5">عامل بطل <span class="toc-genre">اجتماعي / دراما</span></a></li>
+            <li><a href="#song-6">مرة واحدة <span class="toc-genre">رومانسي</span></a></li>
+            <li><a href="#song-7">بيوت <span class="toc-genre">حزين / وطني / ذكريات</span></a></li>
+            <li><a href="#song-8">بنجري ليه <span class="toc-genre">اجتماعي / ساخر</span></a></li>
+            <li><a href="#song-9">مليون مبروك <span class="toc-genre">فرح / احتفالي</span></a></li>
+            <li><a href="#song-10">ست البنات <span class="toc-genre">رومانسي / حنين</span></a></li>
+            <li><a href="#song-11">تهادت خطاكِ <span class="toc-genre">حزين / فصحى</span></a></li>
+            <li><a href="#song-12">بيقربنا البعد <span class="toc-genre">حزين / فراق</span></a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="container" id="songs">
+
+    <article class="song" id="song-1">
+        <div class="song-header">
+            <div><h2 class="song-title">ماشي ملك</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">رومانسي / دراما</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Intro</div>
+            <div class="section-text">بقي كدة كدة
+أكون في حالي.. ويحصلي كل ده!
+ثانية واحدة.. هو إيه ده</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">شُفته جاى معدي قصاد عيني
+باصص عليا ومركز في مكاني
+نظرات رايحة بينه وبيني
+وعاملة نفسي في عالم تاني</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">فضل مصمم بكل إصرار
+يفتح معايا أي كلام
+حاولت أقفل معاه الحوار
+ورديت بكلمة والسلام</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">لقيته فكها على طول
+ورمى عليا أحلى إيفيه
+شكله كاريزما ومليان قبول
+ولقيت نفسي بضحك في إيه!</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">حلف ما يمشي ويسيبني
+غير لما أقوله أيوة ماشي
+لقيت كلامه بيعجبني
+وقلبي سلم ومستناشي</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">حاولت أشوف نفسي عليه
+وأقوله لأ.... انا مش فاضية
+لقيتني بسرح في عينيه
+ووقعلي قلبي بضربة قاضية!</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">ماشي مَلِك، واثق خطاه
+كل العيون دايماً وراه
+أنا قلت أتقل مش هلين
+ضحكلي.. وخد قلبي معاه
+
+ماشي مَلِك، واثق خطاه
+كل العيون دايماً وراه
+ضحكلي.. قلبي راح معاه
+يا جماله.. والقلب ناداه
+
+ماشي مَلِك، واثق خطاه
+ماشي مَلِك، وروحي معاه
+أنا قلت أتقل مش هلين
+ياجماله ده مفيش منه اتنين</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-2">
+        <div class="song-header">
+            <div><h2 class="song-title">من بصة</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">رومانسي</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Intro</div>
+            <div class="section-text">خطفنى جمالك من بصة
+وبدأت من هنا القصة
+من بصة.. خطفنى جمالك
+وعينيكي ماسابتليش فرصة</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">خطفني جمالك.. من بصة
+شُفت عينيكي.. بدأت قصة
+الجمال ده مستحيل يتساب
+جات لحد عندى الفرصة
+إحساس حلو أول مرة أحسه</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">جت لي الفرصة
+والبصة دى قلبت نظرة
+وجت بمحبة
+أروح لها ولا أتقل حبة؟</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">صدفة جميلة مكنتش في بالي
+والقلب نبضه زاد حصل إيه؟
+نظرة بريئة بس غيرتلى حالي
+خلاص شكلي وقعت فيه
+
+من غير مقدمات لقيتني باتشد
+والقلب نبضه زاد حصل إيه؟
+نظرة بريئة منها سحرتني بجد
+خلاص شكلي انا دوبت فيه</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">هو أنا كده ضعيف قدام الجمال ده؟
+ولا دي شجاعة إني أروح وأقول؟
+سرحت في عينيكي ونسيت الدنيا
+بسأل نفسي هو ده معقول؟
+
+سرحت في عينيكي لأبعد مدى
+والنظرة دي دوا سريع المفعول</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">أنا مش من النوع اللي بيستسلم
+ويسيب صدفة زي دي تطير
+لو سيبتك تمشي أنا هاندم
+ودي صدفة مابتتكررش كتير
+
+قصاد جمالك قلبي هيتعلم
+ياخد قراره من غير تفكير</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">طب هسيبني من التقل وأروح لها
+وأقولها إن البصة دي عملت حكاية
+وأشوف ضحكتها اللي منورة وشها
+يمكن تطلع هي دي أحلى بداية
+
+هروح وأقول كلمة وأجرب
+وأشوف السكة دي هترسى على إيه
+مفيش وقت للتقل لازم أقرب
+أنا قلبي اختارك.. هخبي ليه</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-3">
+        <div class="song-header">
+            <div><h2 class="song-title">ياسيدي</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">رومانسي / كلاسيك</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">حبة كريز .. وسُكرها خام
+دخلت في قلبي .. وخدتني قوام
+دلع وانسجام غيّر الأحوال ..
+من نظرة واحدة .. شغلت البال
+رقة وجمال .. تعدي الكون
+أعقل قلب .. يقع مفتون
+
+أجمل تكوين .. تخطف عينين
+في الحلاوة دي .. مفيهاش اتنين
+
+طلة ياسمين .. وتخطف عينين
+حالة نادرة .. مفيهاش اتنين
+جمالها يُدرَس .. مفيش اتنين</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">يا سيدي، يا سيدي، يا سيدي، يا سيد
+جمالها جرح مالوش طبيب !
+يا ليلي، يا ليلي، يا ليلي، يا ليل
+من سحر العيون يا ويل القلب ويل !</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">خطوة أميرة على أحلى وتر
+بتعزف في قلبي وتسيب أثر
+سحر الحضور دي قصة طويلة ..
+ومافيش في جمالها ولا في ألف ليلة
+
+رقة ودلال .. سحر وجمال
+وجمالها ده .. عدّى الخيال
+وعليها طلات .. تعدى الخيال
+
+ضحكة تدوب .. تعشقها قلوب
+قمر بينور .. ومن غير غروب</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">قربي شوية .. خليكي ليا
+ده أنتي من يومها .. مالية عينيا
+يا أحلى دنيا .. يا فرحة تانية
+حبك ده واخد .. كل ما فيا</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Outro</div>
+            <div class="section-text">يا سيدي، يا سيدي، يا سيدي، يا سيد
+جمالها جرح مالوش طبيب !
+يا ليلي، يا ليلي، يا ليلي، يا ليل
+من سحر العيون يا ويل القلب ويل !</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-4">
+        <div class="song-header">
+            <div><h2 class="song-title">بطل الحكاية</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">اجتماعي / دراما</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">الناس بتسأل عامل إيه؟
+بتقول "تمام" وتقفل الباب
+من غير ما تفكر حتى ليه
+عايش لوحدك وسط الصحاب</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">بتسايس أيامك عشان تمشي
+وتضحك للدنيا وإنت مخنوق
+تنام.. والهم مابينامشي
+مستني إمتى من الوهم تفوق</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">قدام عينيهم.. بطل الحكاية
+مكمل عشانهم وبتمثل الدور
+وأول ما تقف قصاد المراية
+تلاقي بطل من غير جمهور</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">حاطط مسافة وباني ألف سَد
+ولما تقع.. مابتلقاش إيدين
+عامل فيها جامد مابتحتاجش حَد
+هيعرفوا إنك محتاجهم منين؟</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">لحد إمتى هتعيش للناس؟
+بتعدل مايلهم وحالك مقلوب
+بترضي في غيرك وتدي وخلاص
+واللي فاضل منك.. يادوب</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-5">
+        <div class="song-header">
+            <div><h2 class="song-title">عامل بطل</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">اجتماعي / دراما</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">بتخلق لروحك دوشة وناس
+عشان السكوت بيصحّي الوجع
+بتضحك وتخفي دموعك وخلاص
+بتمثل قوي.. بس مين اتخدع؟</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">شاطر تكون جدع وتعمل كبير
+وعامل لي فيها بطل والسلام
+عايش لغيرك وبتدفع كتير
+وبتداري وجعك بضحك وكلام</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">بتلعب طبيب لقلوب موجوعين
+وبتوزع الدفا على كل حد
+بتسمع شكاوي بقالك سنين
+وإنت اللي واقع ومحتاج لسند</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">بتمسح جراحهم وتنسى العيوب
+وماشي لوحدك تشيل في الحمول
+بتحل المشاكل وتصفي القلوب
+وبس قافل جواك رافض تقول</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">بتعاتب في روحك عشان كنت ضلّ
+لناس استخبت وسابتك وحيد
+بتفتح بيبانك ولا حد طلّ
+وتسكت وجرحك عمال بيزيد</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-6">
+        <div class="song-header">
+            <div><h2 class="song-title">مرة واحدة</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">رومانسي</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">طول حياتي ماشية عكس الاتجاه
+راسمة خط وعايشة لوحدي الحياة
+أي حد يقرب بعمل ألف حساب
+قافلة بابي وراضية جداً بالغياب</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">مرة واحدة.. عاملة فيها أقوى واحدة
+قافلة قلبها.. وحَبِّت كدة مرة واحدة!
+النكتة دي طلعت في الآخر عليا
+وطلعت أحلى حاجة شافتها عينيا
+
+نكتة حلوة..بس فعلا لايقة عليا
+يااجمل نصيب اتكتب عليا</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">كنت فاكرة القوة إني أعيش بعيد
+وإن قلبي مستحيل يضعف أكيد
+جيت بهدوء هديت كل اللي بنيته
+والأمان اللي اتنسى في حضنك لقيته</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">أنا اللي كنت عاملة عاقلة ومش بميل
+بقيت بسهر أستناك لآخر الليل
+عقلي سلم والغرور قدامك تاه
+ولقيت معاك كل اللي قلبي اتمناه</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">فجأة بقت التفاصيل كلها بيك
+شاي الصبح والقهوة ومكالمتي ليك
+طلعت عوضي بجد وكسبت الرهان
+ومطلعتش جرح زي كل اللي كان</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">يا اللي بوجودك دنيتي نورت
+وكل حاجة باهتة فيا اتغيرت
+خليتني أغمض عيني وأمشي وراك
+وأنسى اللي كان وأبدأ حياتي معاك</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">مرة واحدة.. عاملة فيها أقوى واحدة
+قافلة قلبها.. وحَبِّت كدة مرة واحدة!
+النكتة دي طلعت في الآخر عليا
+وحبك إنت خطف النوم من عينيّا
+
+يااجمل نصيب اتكتب ليا
+أحلى حاجة القدر كتبها ليا
+أول ما شفتك نوّرت عينيّا</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-7">
+        <div class="song-header">
+            <div><h2 class="song-title">بيوت</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">حزين / وطني / ذكريات</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">على نفس الرصيف.. والليل طويل
+واللي باقي منى.. يدوب قليل
+شبابيك حزينة.. واحساس غريب
+وهنا كان زمان.. ساكن حبيب</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">ريحة بيوتنا.. لسه فاكرها
+كانت حياتنا.. مالية صورها
+هجرنا المكان.. بس الوجع
+كل اما ننسى.. بنيجي نفتكرها
+
+ريحة بيوتنا.. حاضنة المكان
+وشايلة فـ سكوتها.. حكايات زمان
+مشينا وسيبناها.. حيطان فاضية
+بس الحنين.. ملوش أي أمان</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">بنزّل صورنا.. وبقفل كراتين
+وبسأل حيطانّا.. هنمشي لـ فين؟
+لقيت فـ سكوتها.. دموع الفراق
+بتبكي على.. عِشرة السنين</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">البيت فضي عليا.. طب إزاي هعيش؟
+والذكريات جوا القلب مبتتنسيش
+مَشبعتُش منكوا.. وفكرت في بكرة
+أتاري الحياة.. بتسيبلنا بس الذكرى</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">بخبط وأنادي.. مفيش أي صوت
+والوقت رافض.. يعدي ويفوت
+مستني الطلة.. وكوباية الشاي
+وزحمة حواليا وكله رايح جاي</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 5</div>
+            <div class="section-text">واقف مستني.. تطلي عليا
+لقيت ناس غريبة.. وبتبص فـي عينيا
+ده أنا لسه فاكر.. كل حاجة فيكي
+وحشني كلامنا سوا.. وضحكتك ليا</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 6</div>
+            <div class="section-text">بنروح ونيجى.. ويفضل المكان
+واللى جمع.. الحبايب زمان
+خلصت حكايتنا.. ومفيش رجوع
+سلام سلام هقفل ورايا.. تاني البيبان</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Outro</div>
+            <div class="section-text">آخر بَصة.. قبل ما أمشي
+دمعة محبوسة.. جوه رمشي
+سلام يا بيت.. لم الحبايب
+خلصت حكايتنا.. والكل غايب
+
+بنروح ونيجي.. والعمر يجري
+ومين فينا.. بحاله يدري
+قفلنا البيبان.. وسبنا المكان
+وبكرة يكمل.. من غير اللي كان</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-8">
+        <div class="song-header">
+            <div><h2 class="song-title">بنجري ليه</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">مونولوج غنائي / راب</span>
+                <span class="song-tag genre">اجتماعي / ساخر</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Intro</div>
+            <div class="section-text">أنا باصحى عشان ألحق .. وألحق عشان أجري
+وأجري عشان أوصل .. وأوصل عشان بدري
+وبدري عشان أقبض .. وأقبض عشان أصرف
+وأصرف عشان أفلس . ونبدأ من الأول
+واللعبة ما بتخلصش</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">إحنا بنجري ليه؟ .. ورانا إيه؟
+بنسابق مين؟ .. وعشان كام جنيه؟
+عمالين بنلف .. ورا الأيام
+وفي الآخر .. هناخد منها إيه!</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">مطلوب تكون هادي .. في زحمة الدايري
+مطلوب تكون راسي . وعلى عيشي اجري
+المدير عايز تارجت .. والبيت عايز طلبات
+والجسم عايز راحة .. كله هات هات هات
+
+ترد ع الواتس .. وتشيّر الهجص
+وتسدد الأقساط .. وتدخل لايفات
+ووشك يضحك .. ودمك محروق
+وعقلك بيفصل .. ومطلوب تفوق!</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">تبدأ بخروجة شيك .. وصورة الاستوري
+قالتلي .. Baby Don't Worry!
+عيد حب .. وعيد الأم .. وعيد جواز .. جابولي الهم
+هاتلى فستان .. بيع الساعة
+كل يوم مكان .. واحجزلى القاعة
+
+ادفع مهر .. وهات شبكة .. حاسس بقهر
+شوفت الجرام .. وصل لكام؟ .. والقايمة بقت ٦ أرقام!
+عايزين صالون .. وسفرة شيك .. وأوضة نوم .. تليق بيك
+٦٠ فوطة و70 بشكير .. عداد بيعد والفلوس بتطير
+
+راضي دي .. وتزعل دي .. وأنا قلبي .. مين يحس بيه؟!</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">ادفع النور .. ادفع الغاز .. جدد الباقة .. صلح الجهاز
+هات الدوا .. وصحي الولاد .. جيب الفطار .. هات حمادة من المطار
+إلحق العرض .. القسط بيحل .. الفيزا ضاعت .. والنت يشل!
+كلم فلان .. عزي فلان .. بارك لعلان .. وأنا كلي أحزان!</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Outro</div>
+            <div class="section-text">أنا عايز "أشد الباب" .. وأهرب من "المكان"
+وأروح لدنيا بعيدة .. مفيهاش أي "إنسان"
+أهي كلها "أحلام" .. وتصبحوا على "نسيان"
+بكرة نصحى تاني .. ونرجع لـنفس اللي كان</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-9">
+        <div class="song-header">
+            <div><h2 class="song-title">مليون مبروك</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية فرح</span>
+                <span class="song-tag genre">فرح / احتفالي</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Intro</div>
+            <div class="section-text">قولوا مليون مبروك.. قولوا ما شاء الله
+بصوا على الحلاوة.. مفيش كده والله</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">مليون مبروك عليهم.. أجمل وأحلى اتنين
+فرحتهم بالدنيا.. ويحفظهم من العين
+طب يلا نفرح ليهم.. ونرقص كلنا
+الليلة دي ليلتهم.. وهتعيش في قلبنا</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">علي بقي على الآخر.. والكل يدخل المود
+برنس باشا بجد.. ومعدي أي حدود
+عيني على الجمال.. والطلة دي حكاية
+والاتنين مع بعض.. حلاوة ملهاش نهاية</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">مفيش أي دوشة.. والكل خد قرار
+كله يروق معانا.. والجو ولع نار
+طب سقفة للاتنين.. خلوا الفرح يسَمّع
+ده الحب ملو المكان.. والكل هنا متجمّع</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">طب سمعونا زغروطة.. تهز المكان
+عقبال عندكم كلكم.. ونفرح بيكو كمان
+واللي هياخد البوكيه.. يبقى الدور عليه
+ويلاقي نصه التاني.. اللي يتهنى بيه</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-10">
+        <div class="song-header">
+            <div><h2 class="song-title">ست البنات</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">رومانسي / حنين</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">سمعت اسمك بالصدفة
+وجابوا سيرتك في كلامهم
+حسيت ساعتها بالخطفة
+وملقتش رد أقولهولهم</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">ضحكت ضحكة مدارية
+وقولت عادي ده ماضي راح
+لكن الحقيقة اللي فيا
+ماشوفتش بعدك أي راحة</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">شريط حياتنا عدى قدامي
+وكل ذكرى بقت بتنادي
+كإنك لسه في أيامي
+وبعدك عني افتكرته عادي</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 4</div>
+            <div class="section-text">سرحت وأنا ببص في حالي
+وقولت لازم أقول الحقيقة
+ان إنتي دايماً في بالي
+وماغيبتيش عني دقيقة</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">رديت وقولت ست البنات
+دي في حتة لوحدها تانية
+يا أغلى ما في الذكريات
+دي أجمل واحدة في الدنيا</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-11">
+        <div class="song-header">
+            <div><h2 class="song-title">تهادت خطاكِ</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">قصيدة غنائية</span>
+                <span class="song-tag genre">حزين / فصحى</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text fus-ha">تهادَتْ خُطاكِ على مهلي...
+كأنكِ لا تُريدين البقاءْ
+فَأدركتُ أنّ الهوى قد مَضى
+وأنكِ صِرْتِ بلا انتماءْ</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text fus-ha">سَكَتُّ… وكنتُ أُجيدُ البُكاءْ
+تَعِبْتُ من الشوقِ والادّعاءْ
+فُتورُكِ أَشْبَهُ بالموتِ لكنْ
+بلا ضَجَرٍ... وبلا رِثاءْ</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text fus-ha">أراكِ... ولكنّني لا أراكِ
+كأنَّكِ ظِلٌّ على مرآةْ
+تُجيبينَ صوتي بصوتٍ بَعيد
+وتَحْيينَ صَمتي بلا نَجْوَاتْ
+
+أُنَادِي عَلَيْكِ فَتَبْعُدُ خُطَاكِ
+وَيَخْنُقُ بُعْدُكِ هَذَا النِّدَاءْ
+
+أَمُدُّ يَدِي... فَتَغِيبُ خُطَاكِ
+وَيَفْقِدُ حُبُّنَا طَعْمَ الْحَيَاةْ</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text fus-ha">تُحدّقُ فيّ… ولكنْ عبورًا
+كأنّكِ عابرةُ الأنحاءْ
+أأنتِ التي كنتِ نارًا وعشقًا؟
+أم أنّكِ صِرتِ هوًى في فناءْ؟
+
+أنا لا أُريدكِ إن لم تكوني
+كما كنتِ يومًا… مَلاذَ السَّماءْ
+فإن كان حبُّكِ صمتًا مُقيتًا
+فأرجوكِ… عودي إلى البُكاءْ</div>
+        </div>
+    </article>
+
+    <article class="song" id="song-12">
+        <div class="song-header">
+            <div><h2 class="song-title">بيقربنا البعد</h2></div>
+            <div class="song-meta">
+                <span class="song-tag type">أغنية</span>
+                <span class="song-tag genre">حزين / فراق</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 1</div>
+            <div class="section-text">فاكر زمان أول ما اتقابلنا
+وعود كتير قولناها لبعض
+وكان الكلام بيطول بينا
+دلوقتي اللى بقربنا البعد</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">والوقت لما بيعدي
+وأقول خلاص هنساك
+بلاقيك في بالي بتعدّي
+بعيش الماضي معاك</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 2</div>
+            <div class="section-text">ومهما أغيب... صورتك في بالي
+بحاول أنسى... لكن مفيش
+أنا لسه واقف... في مكاني
+كأني أصلاً... مبمشيش</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Verse 3</div>
+            <div class="section-text">معقولة كل ده راح مننا؟
+ولا ده مكنش نصيبنا؟
+إيه بس اللى وصل حالنا
+نكون أغراب عن بعضنا؟</div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Bridge</div>
+            <div class="section-text">بتوه في الليالي ومش بنام
+وبسأل نفسي إيه نهايتها
+كانت حقيقة ولا كان كلام
+ولا قصة وبنقفل صفحتها</div>
+        </div>
+
+        <div class="section chorus">
+            <div class="section-label">Chorus</div>
+            <div class="section-text">والوقت لما بيعدي
+وأقول خلاص هنساك
+بلاقيك في بالي بتعدّي
+بعيش الماضي معاك</div>
+        </div>
+    </article>
+
+</div>
+
+<div class="contact-section" id="contact">
+    <h2>Let’s Work Together</h2>
+    <div class="contact-grid">
+        <div class="contact-item">
+            <span class="icon">📱</span>
+            <div class="label">Mobile</div>
+            <div class="value">0111 610 3234</div>
+        </div>
+        <div class="contact-item">
+            <span class="icon">📱</span>
+            <div class="label">Mobile 2</div>
+            <div class="value">0109 495 6082</div>
+        </div>
+        <div class="contact-item">
+            <span class="icon">✉️</span>
+            <div class="label">Email</div>
+            <div class="value"><a href="mailto:mohamedmohy599@gmail.com">mohamedmohy599@gmail.com</a></div>
+        </div>
+        <div class="contact-item">
+            <span class="icon">💼</span>
+            <div class="label">LinkedIn</div>
+            <div class="value"><a href="https://www.linkedin.com/in/mohamed-mohy-53a97811b/" target="_blank">Mohamed Mohy</a></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    <div class="footer-name">Mohamed Mohy</div>
+    <p>Songs & Jingles Portfolio · All Rights Reserved · 2026</p>
+    <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">Original lyrics and published jingle writing by Mohamed Mohy</p>
+</div>
+
+</body>
+</html>
